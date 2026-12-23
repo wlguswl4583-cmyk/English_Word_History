@@ -1,1 +1,56 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The History of English</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <p class="top-label">AN EXPLORATION OF LANGUAGE</p>
+    <h1>The History of English</h1>
+    <p class="subtitle">100 Words That Tell the Story of English</p>
+    <div class="ornament">✦ ───── ❦ ───── ✦</div>
+    <p class="intro">
+      단어에 새겨진 시간의 흔적을 따라<br>
+      영어의 역사와 의미의 변화를 탐험하다.
+    </p>
+  </header>
+
+  <main>
+    <section class="search-section">
+      <p class="section-label">THE DICTIONARY</p>
+      <h2>Explore the Words</h2>
+      <p>역사 속 영어 단어를 검색해 보세요.</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput"
+          placeholder="Search a word...">
+        <button onclick="searchWords()">SEARCH</button>
+      </div>
+
+      <div class="word-count" id="wordCount"></div>
+    </section>
+
+    <section class="dictionary">
+      <div id="wordList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ornament">✦ ───── ❦ ───── ✦</div>
+    <h2>The Story Never Ends.</h2>
+    <p>Words change, and history lives within them.</p>
+    <p class="source">
+      Source: 《100단어로 본 영어의 역사》
+    </p>
+    <p class="copyright">THE HISTORY OF ENGLISH · 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
