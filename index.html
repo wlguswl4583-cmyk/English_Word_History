@@ -1,56 +1,125 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The History of English</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Words | 영어 단어의 역사</title>
+<style>
+:root{--ink:#202b45;--muted:#687287;--paper:#f7f4ec;--card:#fffdf8;--line:#e7e0d3;--accent:#a77c53;--soft:#eee7da}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;line-height:1.65}
+header{padding:54px 20px 42px;text-align:center;background:linear-gradient(145deg,#202b45,#354665);color:#fff}
+.kicker{font-size:12px;letter-spacing:3px;color:#d8c6ad}
+h1{font-family:Georgia,serif;font-size:clamp(36px,8vw,60px);font-weight:500;letter-spacing:1px;margin:10px 0 4px}
+.subtitle{font-size:15px;color:#e8e2d8;margin:0}
+.intro{max-width:760px;margin:26px auto 0;color:#e7e6e2;font-size:14px}
+main{max-width:1050px;margin:auto;padding:26px 18px 70px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+.stat{background:var(--card);border:1px solid var(--line);padding:9px 16px;border-radius:30px;font-size:13px;color:var(--muted)}
+.stat b{color:var(--ink)}
+.controls{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:25px;box-shadow:0 5px 18px #26334b0a}
+input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:#fffefa;font-size:15px;color:var(--ink);outline:none}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a77c531c}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.filters button{border:1px solid var(--line);background:#fffefa;color:var(--muted);padding:8px 12px;border-radius:30px;font-size:12px;cursor:pointer}
+.filters button.active{background:var(--ink);color:white;border-color:var(--ink)}
+.guide{background:#efe8dc;border-left:3px solid var(--accent);padding:14px 16px;border-radius:0 12px 12px 0;margin:0 0 26px;font-size:13px;color:#555d6b}
+.guide strong{color:var(--ink)}
+.period-title{display:flex;align-items:center;gap:12px;margin:34px 0 13px;font-size:19px}
+.period-title:after{content:"";height:1px;background:var(--line);flex:1}
+.count{font-size:12px;color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.word-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.word-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #26334b0c}
+summary{list-style:none;cursor:pointer;padding:16px 17px;display:flex;align-items:flex-start;gap:12px}
+summary::-webkit-details-marker{display:none}
+.num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:11px;font-weight:700}
+.word-head{min-width:0;flex:1}
+.word{font-family:Georgia,serif;font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.meaning{font-size:13px;color:var(--muted);margin-top:1px}
+.chev{color:#9b8c7b;font-size:17px;padding-top:2px}
+details[open] .chev{transform:rotate(180deg)}
+.details{border-top:1px solid var(--line);padding:14px 17px 17px;font-size:13px}
+.tag{display:inline-block;background:#eee7da;color:#72583f;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:700;margin-bottom:10px}
+.details p{margin:0 0 10px}
+.details .note{color:#586274;background:#f4f1e9;padding:10px 12px;border-radius:9px;margin-top:10px}
+.no-result{text-align:center;padding:35px;color:var(--muted);display:none}
+footer{text-align:center;padding:24px;color:#8a8b8d;font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:520px){header{padding:42px 17px 34px}main{padding:20px 13px 55px}.controls{padding:13px}.period-title{font-size:16px}.word{font-size:19px}}
+</style>
 </head>
 <body>
-
-  <header>
-    <p class="top-label">AN EXPLORATION OF LANGUAGE</p>
-    <h1>The History of English</h1>
-    <p class="subtitle">100 Words That Tell the Story of English</p>
-    <div class="ornament">✦ ───── ❦ ───── ✦</div>
-    <p class="intro">
-      단어에 새겨진 시간의 흔적을 따라<br>
-      영어의 역사와 의미의 변화를 탐험하다.
-    </p>
-  </header>
-
-  <main>
-    <section class="search-section">
-      <p class="section-label">THE DICTIONARY</p>
-      <h2>Explore the Words</h2>
-      <p>역사 속 영어 단어를 검색해 보세요.</p>
-
-      <div class="search-box">
-        <input type="text" id="searchInput"
-          placeholder="Search a word...">
-        <button onclick="searchWords()">SEARCH</button>
-      </div>
-
-      <div class="word-count" id="wordCount"></div>
-    </section>
-
-    <section class="dictionary">
-      <div id="wordList"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="ornament">✦ ───── ❦ ───── ✦</div>
-    <h2>The Story Never Ends.</h2>
-    <p>Words change, and history lives within them.</p>
-    <p class="source">
-      Source: 《100단어로 본 영어의 역사》
-    </p>
-    <p class="copyright">THE HISTORY OF ENGLISH · 2026</p>
-  </footer>
-
-  <script src="script.js"></script>
+<header>
+  <div class="kicker">THE HISTORY OF ENGLISH</div>
+  <h1>100 Words</h1>
+  <p class="subtitle">한 단어에 담긴 영어의 역사</p>
+  <p class="intro">단어는 단순한 표현이 아니라, 시대의 생활과 문화, 다른 언어와의 접촉, 사회의 변화를 담고 있다. 100개의 단어를 따라가며 영어가 어떻게 형성되고 변화해 왔는지 살펴본다.</p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><b>100</b>개의 단어</div>
+    <div class="stat"><b>5</b>개의 시대</div>
+    <div class="stat">어원 · 역사 · 의미 변화</div>
+  </div>
+  <section class="controls">
+    <input id="search" type="search" placeholder="단어, 뜻, 역사, 의미 변화 유형 검색..." aria-label="단어 검색">
+    <div class="filters" id="filters"></div>
+  </section>
+  <div class="guide">
+    <strong>의미 변화 유형 읽기</strong><br>
+    의미 확대는 뜻의 범위가 넓어지는 것, 의미 축소는 좁아지는 것, 의미 이동은 중심 뜻이 달라지는 것, 의미 개선·악화는 사회적 평가가 긍정적·부정적으로 바뀌는 것을 뜻한다. 모든 단어가 의미 변화를 겪은 것은 아니므로, 차용·축약·조어 등 다른 언어 현상도 함께 표시했다.
+  </div>
+  <div id="content"></div>
+  <div class="no-result" id="empty">검색 결과가 없어. 다른 단어로 검색해 봐.</div>
+</main>
+<footer>Based on David Crystal's <i>100 Words</i> · 학습 및 어휘 변화 탐구용</footer>
+<script>
+const words = [{"period": "고대 영어와 초기 형성기", "word": "roe", "meaning": "노루", "history": "앵글로색슨족이 영국에 건너온 초기의 룬 문자 기록에서 발견된, 문헌에 기록된 가장 오래된 영어 단어로 소개된다.", "kind": "어원·초기 기록", "note": "의미 변화보다는 초기 영어 어휘의 기록과 보존을 보여주는 사례"}, {"period": "고대 영어와 초기 형성기", "word": "lea", "meaning": "초원, 목초지", "history": "앵글로색슨족의 자연·농경 생활을 반영한다. 현대 영어 지명의 -ley, -leigh에 흔적이 남아 있다.", "kind": "어원·지명 요소", "note": "의미 변화보다 고대 어휘가 지명에 남은 사례"}, {"period": "고대 영어와 초기 형성기", "word": "and", "meaning": "그리고", "history": "게르만어계 기본 접속사로 고대 영어 필사본에서 널리 쓰였다. 영어 문장의 기본 구조를 이루는 오래된 단어다.", "kind": "기능어의 지속", "note": "의미 변화보다 기능어가 오랜 기간 유지된 사례"}, {"period": "고대 영어와 초기 형성기", "word": "loaf", "meaning": "빵 한 덩어리", "history": "고대 영어 hlaf에서 왔으며 원래 빵을 가리켰다. lord(빵을 지키는 사람), lady(빵을 반죽하는 사람)의 어원과 연결된다.", "kind": "어원·파생", "note": "의미 변화보다 어근이 다른 단어 형성에 활용된 사례"}, {"period": "고대 영어와 초기 형성기", "word": "out", "meaning": "밖으로", "history": "공간적 개념을 나타내는 핵심 부사로 고대 영어부터 현재까지 이어진다. take out 같은 구동사의 토대가 된다.", "kind": "의미 확장", "note": "공간의 '밖'이라는 뜻에서 다양한 구동사·추상적 표현으로 활용 범위가 넓어짐"}, {"period": "고대 영어와 초기 형성기", "word": "street", "meaning": "거리", "history": "로마 제국의 포장도로를 뜻하는 라틴어 via strata에서 유래한 초기 차용어다.", "kind": "차용", "note": "의미 변화보다 라틴어에서 영어로 들어온 어휘의 역사"}, {"period": "고대 영어와 초기 형성기", "word": "mead", "meaning": "벌꿀술", "history": "앵글로색슨 전사들의 잔치와 베오울프 같은 고대 서사시에 등장하는 전통 음료다.", "kind": "문화어·어원", "note": "의미 변화보다 당시의 생활문화가 어휘에 반영된 사례"}, {"period": "고대 영어와 초기 형성기", "word": "merry", "meaning": "즐거운", "history": "즐겁고 기쁜 상태를 뜻했으며 기독교적 맥락과 결합해 축복의 의미와도 연결되었다. Merry Christmas 같은 표현에 남아 있다.", "kind": "의미 확장", "note": "즐거움에서 축복·기쁨을 전하는 관용적 표현으로 쓰임이 넓어짐"}, {"period": "고대 영어와 초기 형성기", "word": "riddle", "meaning": "수수께끼", "history": "엑서터 북(Exeter Book) 등 고대 앵글로색슨 문학의 수수께끼 시 장르와 관련된 단어다.", "kind": "문화어·어원", "note": "의미 변화보다 문학 장르와 어휘의 관계를 보여주는 사례"}, {"period": "고대 영어와 초기 형성기", "word": "what", "meaning": "무엇", "history": "고대 영어 Hwæt!는 베오울프의 첫머리에서 청자의 주의를 끄는 감탄사처럼 쓰였고, 이후 의문사로 자리 잡았다.", "kind": "의미 이동", "note": "주의를 환기하는 감탄·담화 표현에서 질문에 쓰이는 의문사로 기능이 이동"}, {"period": "고대 영어와 초기 형성기", "word": "bone-house", "meaning": "뼈의 집, 몸", "history": "고대 영어 시가의 케닝(kenning)으로, 인간의 몸을 뼈가 사는 집에 빗댄 은유적 복합어다.", "kind": "은유·시적 표현", "note": "직접적인 의미 변화보다 은유적 표현 방식의 사례"}, {"period": "고대 영어와 초기 형성기", "word": "brock", "meaning": "오소리", "history": "켈트어 계통에서 영어에 남은 드문 어휘 중 하나로, 정복과 언어 접촉의 역사 속에서 보존되었다.", "kind": "언어 접촉·차용", "note": "의미 변화보다 다른 언어에서 유입된 어휘의 생존을 보여줌"}, {"period": "고대 영어와 초기 형성기", "word": "English", "meaning": "영어", "history": "앵글족의 언어를 뜻한 Englisc에서 왔다. 알프레드 대왕 시대에 잉글랜드인의 언어와 정체성을 가리키는 말로 자리 잡았다.", "kind": "의미 확대", "note": "특정 부족인 앵글족의 언어에서 더 넓은 공동체의 언어·정체성을 가리키게 됨"}, {"period": "고대 영어와 초기 형성기", "word": "bridegroom", "meaning": "신랑", "history": "고대 영어 bryd(신부)와 guma(남자)가 결합했다. guma가 사라진 뒤 발음이 비슷한 groom과 연결되며 형태가 바뀐 민간어원 사례다.", "kind": "민간어원·형태 변화", "note": "의미 변화보다 낯선 어원을 익숙한 단어와 연결하며 형태가 변한 사례"}, {"period": "고대 영어와 초기 형성기", "word": "arse", "meaning": "엉덩이", "history": "고대 영어에서 이어진 게르만어계 어휘다. 오랫동안 일상어였지만 근대 이후 금기어·비속어로 취급되는 경향이 강해졌다.", "kind": "의미 악화·사회적 가치 변화", "note": "신체 부위를 가리키는 말에 금기·비속어라는 부정적 사회적 평가가 더해짐"}, {"period": "고대 영어와 초기 형성기", "word": "swain", "meaning": "시골 청년, 구혼자", "history": "고대 노르드어 sveinn에서 왔다. 어린아이·하인이라는 뜻에서 시적인 청년·연인을 가리키는 뜻으로 쓰임이 달라졌다.", "kind": "의미 개선·이동", "note": "하인·어린 사람을 가리키던 말이 문학적 맥락에서 청년·연인을 가리키게 됨"}, {"period": "중세 영어와 프랑스어의 유입", "word": "pork", "meaning": "돼지고기", "history": "노르만 정복 뒤 프랑스어 porc가 유입되며 살아 있는 동물 pig와 식탁 위 고기 pork를 구별하는 어휘 체계가 형성되었다.", "kind": "차용·어휘 분화", "note": "의미 변화보다는 프랑스어 차용으로 관련 개념을 구별하는 어휘가 생긴 사례"}, {"period": "중세 영어와 프랑스어의 유입", "word": "chattels", "meaning": "동산, 소유물", "history": "프랑스어에서 유래했으며 cattle과 어원이 같다. 가축이 중요한 재산이었던 중세 사회를 반영한다.", "kind": "의미 확대", "note": "가축을 가리키던 어원에서 일반적인 동산·소유물의 의미로 넓어짐"}, {"period": "중세 영어와 프랑스어의 유입", "word": "dame", "meaning": "귀부인, 여성", "history": "노르만 프랑스어의 영향으로 영어에 들어온 경칭이다. 이후 영국에서 여성에게 수여하는 작위 명칭으로도 쓰인다.", "kind": "의미 확장", "note": "여성을 높여 부르는 경칭에서 공식적인 작위 명칭으로 사용 범위가 넓어짐"}, {"period": "중세 영어와 프랑스어의 유입", "word": "skirt", "meaning": "치마", "history": "고대 노르드어 skyrta에서 왔다. 같은 어원의 고대 영어 shirt와 형태가 갈라져 서로 다른 의복을 가리키게 되었다.", "kind": "어휘 분화·이중어", "note": "같은 어원에서 나온 단어들이 서로 다른 형태와 의미로 분화"}, {"period": "중세 영어와 프랑스어의 유입", "word": "jail", "meaning": "감옥", "history": "노르만 프랑스어에서 유입되었고, 영국에서는 gaol이라는 철자도 오랫동안 사용되었다.", "kind": "차용·철자 변화", "note": "의미 변화보다 프랑스어 차용과 영어 철자 표기의 변화를 보여줌"}, {"period": "중세 영어와 프랑스어의 유입", "word": "take away", "meaning": "가져가다, 테이크아웃", "history": "고대 노르드어에서 온 take와 부사가 결합한 영어 구동사의 사례다. 오늘날에는 음식 포장 구매의 의미로도 쓰인다.", "kind": "의미 확장", "note": "물건을 가져간다는 뜻에서 음식을 포장해 가는 상황까지 쓰임이 넓어짐"}, {"period": "중세 영어와 프랑스어의 유입", "word": "cuckoo", "meaning": "뻐꾸기", "history": "새의 울음소리를 본떠 만든 의성어로, 중세 영어 문헌에서 기록된다.", "kind": "의성어 형성", "note": "의미 변화보다 소리를 모방해 단어를 만든 사례"}, {"period": "중세 영어와 프랑스어의 유입", "word": "cunt", "meaning": "여성의 성기를 가리키는 비속어", "history": "중세 초기에는 해부학적 명칭으로 쓰였고 거리 이름에도 나타났으나, 시간이 흐르며 영어권에서 강한 금기어가 되었다.", "kind": "의미 악화·금기화", "note": "중립적인 신체 명칭에서 강한 비속어·금기어로 사회적 가치가 악화"}, {"period": "중세 영어와 프랑스어의 유입", "word": "wicked", "meaning": "사악한; 멋진(속어)", "history": "중세 영어에서 부정적인 뜻으로 쓰였으며, 현대 구어에서는 반어적으로 멋지거나 대단하다는 뜻도 나타낸다.", "kind": "의미 개선·반어적 이동", "note": "부정적 의미가 유지되는 한편, 속어에서 긍정적 평가를 나타내는 뜻이 추가됨"}, {"period": "중세 영어와 프랑스어의 유입", "word": "wee", "meaning": "작은; 소변", "history": "스코틀랜드 방언에서 '아주 작은'이라는 뜻으로 쓰이다가 영어권 다른 지역으로 퍼졌다.", "kind": "의미 확장·차용", "note": "지역 방언의 어휘가 영어 전역으로 확산"}, {"period": "중세 영어와 프랑스어의 유입", "word": "grammar", "meaning": "문법", "history": "중세에는 라틴어 문법 지식이 신비한 지식처럼 여겨지기도 했다. glamour와 어원적으로 연결된다.", "kind": "의미 이동", "note": "문법 지식·학문을 가리키던 말이 신비한 지식·매력과 연결되는 의미 변화를 거침"}, {"period": "중세 영어와 프랑스어의 유입", "word": "valentine", "meaning": "밸런타인, 연인", "history": "초서의 시에서 2월 14일과 새들의 짝짓기가 연결되며 연인·사랑의 상징이라는 의미가 굳어졌다.", "kind": "의미 이동", "note": "성인의 이름·축일과 관련된 말에서 연인과 사랑을 상징하는 말로 중심 의미가 이동"}, {"period": "중세 영어와 프랑스어의 유입", "word": "egg", "meaning": "달걀", "history": "고대 영어 ey와 북부 방언의 바이킹어 egg가 경쟁한 뒤 egg가 표준어로 자리 잡았다.", "kind": "차용·표준화", "note": "의미 변화보다 방언 간 경쟁과 차용어의 표준화 사례"}, {"period": "중세 영어와 프랑스어의 유입", "word": "royal", "meaning": "왕실의", "history": "노르만 정복 뒤 영어 kingly, 프랑스어 royal, 라틴어 regal이 비슷한 의미로 공존하며 어휘가 풍부해졌다.", "kind": "차용·동의어 층위", "note": "의미 변화보다 언어 접촉으로 동의어가 함께 자리 잡은 사례"}, {"period": "중세 영어와 프랑스어의 유입", "word": "money", "meaning": "돈", "history": "로마의 유노 모네타 신전에서 주화를 만들던 역사와 연결되며 프랑스어를 거쳐 영어에 들어왔다.", "kind": "어원·차용", "note": "의미 변화보다 화폐 제도와 라틴어·프랑스어 어원의 흔적"}, {"period": "중세 영어와 프랑스어의 유입", "word": "music", "meaning": "음악", "history": "그리스어 mousike(뮤즈의 예술)에서 라틴어와 프랑스어를 거쳐 중세 영어에 정착했다.", "kind": "차용", "note": "의미 변화보다 여러 언어를 거친 문화어의 유입"}, {"period": "중세 영어와 프랑스어의 유입", "word": "taffeta", "meaning": "태피터 비단", "history": "중세 무역을 통해 페르시아어 taftah(짠 것)에서 유래한 직물 이름이 영어로 들어왔다.", "kind": "차용", "note": "의미 변화보다 무역을 통한 외래어 유입"}, {"period": "중세 영어와 프랑스어의 유입", "word": "informations", "meaning": "정보(과거 복수형)", "history": "중세에는 셀 수 있는 명사처럼 복수형 informations로 쓰이기도 했지만, 근대 이후 information이 주로 불가산 명사로 굳어졌다.", "kind": "문법·의미 범주 변화", "note": "개별 정보 항목을 셀 수 있는 표현에서 집합적·불가산 개념으로 문법적 성격이 변화"}, {"period": "중세 영어와 프랑스어의 유입", "word": "gaggle", "meaning": "거위 떼, 떠들썩한 무리", "history": "중세 사냥 문화에서 동물 무리의 집합 명사가 유행한 흐름을 보여준다. a gaggle of geese처럼 쓰인다.", "kind": "의미 확장", "note": "거위 떼를 가리키는 말에서 시끄럽고 무질서한 사람들의 무리에도 비유적으로 쓰임"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "doable", "meaning": "할 수 있는", "history": "영어 어근 do에 -able을 붙여 만든 단어로, 영어가 여러 어원 계통의 요소를 결합해 새 단어를 만드는 유연성을 보여준다.", "kind": "파생·조어", "note": "의미 변화보다 접미사를 활용한 단어 형성 사례"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "matrix", "meaning": "모체, 행렬", "history": "라틴어로 자궁·모체를 뜻했다. 이후 인쇄의 거푸집, 수학의 행렬 등으로 의미가 확장되었고 현대에는 가상 세계를 가리키기도 한다.", "kind": "의미 확대·은유", "note": "모체·근원이라는 뜻에서 틀·구조·수학적 배열·가상 환경으로 사용 범위가 넓어짐"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "alphabet", "meaning": "알파벳", "history": "그리스 문자의 첫 두 글자 alpha와 beta가 결합한 말로, 문자 체계를 가리키는 표현으로 영어에 들어왔다.", "kind": "차용·합성", "note": "의미 변화보다 문자 이름에서 유래한 용어의 형성"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "potato", "meaning": "감자", "history": "대항해 시대에 타이노어 batata가 스페인어를 거쳐 영어로 유입되었다.", "kind": "차용", "note": "의미 변화보다 신대륙 교류를 통한 식물 이름의 유입"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "debt", "meaning": "빚", "history": "프랑스어계 dette에 라틴어 어원을 드러내는 묵음 b가 삽입되어 철자가 복잡해졌다.", "kind": "철자 변화·어원 재구성", "note": "의미 변화보다 르네상스 학자들의 어원 의식이 철자에 반영된 사례"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "ink-horn", "meaning": "잉크병; 지나치게 학구적인 차용어", "history": "르네상스 시대 라틴어·그리스어 차용어를 과도하게 사용하는 현상을 비판하는 표현 ink-horn terms와 연결된다.", "kind": "사회언어학적 평가", "note": "단어의 의미보다 외래어 사용을 둘러싼 언어 논쟁과 사회적 평가를 보여줌"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "dialect", "meaning": "방언", "history": "그리스어에서 유래해 16세기 영어에 들어왔으며, 표준어와 구별되는 지역 언어 변이를 설명하는 용어로 자리 잡았다.", "kind": "의미 전문화", "note": "대화·언어 방식과 관련된 말이 지역적 언어 변이를 가리키는 언어학 용어로 전문화"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "bodgery", "meaning": "엉성한 수선, 조잡한 일", "history": "셰익스피어 시대에 쓰였으나 현재는 거의 사라진 단어로, 어휘가 생겨나고 사라지는 과정을 보여준다.", "kind": "어휘 소멸", "note": "의미 변화보다 사용 빈도가 줄어 현대 영어에서 거의 사라진 사례"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "undeaf", "meaning": "귀먹은 상태를 고치다", "history": "셰익스피어가 《리처드 2세》에서 사용한 조어로, 기존 요소를 결합해 새로운 동사를 만든 사례다.", "kind": "신조어·파생", "note": "의미 변화보다 기존 형태소를 결합한 창조적 단어 형성"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "skunk", "meaning": "스컹크", "history": "북미 정착민들이 알곤킨어 계통 원주민 언어에서 동물 이름을 받아들였다.", "kind": "차용", "note": "의미 변화보다 북미 언어 접촉을 통한 동물 이름의 유입"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "shibboleth", "meaning": "암호, 구습·집단의 표지", "history": "성경 사사기에서 발음 차이로 집단을 구별한 이야기에서 유래했다. 오늘날에는 집단 정체성을 드러내는 말·관습을 뜻한다.", "kind": "의미 이동·확장", "note": "특정 발음 표지에서 집단 소속을 드러내는 말·관습 전반으로 의미가 넓어짐"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "bloody", "meaning": "피투성이의; 지독한", "history": "원래 피와 관련된 말이었으나 17~18세기 영국에서 강한 욕설로 쓰였다. 지역과 시대에 따라 금기성은 달라졌다.", "kind": "의미 악화·강조어화", "note": "피를 뜻하는 표현에서 강한 감정·강조를 나타내는 욕설로 기능이 이동"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "lakh", "meaning": "10만", "history": "힌디어 등 인도 언어권에서 쓰이던 숫자 단위가 영국 제국주의 시대에 영어로 유입되었다.", "kind": "차용", "note": "의미 변화보다 인도 언어에서 영어로 들어온 수량 단위"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "fopdoodle", "meaning": "바보, 얼간이", "history": "17세기 말 유행했지만 현재는 거의 쓰이지 않는 표현으로, 시대에 따라 유행어가 사라지는 모습을 보여준다.", "kind": "어휘 소멸", "note": "의미 변화보다 사용이 줄어 사라진 어휘의 사례"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "billion", "meaning": "10억; 과거 영국에서 1조", "history": "미국과 영국에서 가리키는 수가 달랐으나 1970년대 이후 영국이 미국식 10억 의미를 받아들이며 차이가 줄었다.", "kind": "의미 체계의 지역 차이·표준화", "note": "단어 자체의 의미가 지역에 따라 달랐다가 국제적으로 한 의미로 표준화"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "yogurt", "meaning": "요거트", "history": "터키어 yoğurt에서 영어로 들어온 음식 이름으로, yoghurt 등 다양한 철자 표기가 경쟁했다.", "kind": "차용·철자 변이", "note": "의미 변화보다 외래어의 철자 표기가 정착하는 과정"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "gazette", "meaning": "관보, 신문", "history": "베네치아에서 신문 한 부를 살 때 내던 동전 gazzetta에서 유래해 이탈리아어와 프랑스어를 거쳐 영어에 들어왔다.", "kind": "의미 이동", "note": "신문 구입에 쓰이던 동전 이름에서 신문·관보 자체를 가리키는 말로 이동"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "tea", "meaning": "차", "history": "17세기 무역을 통해 중국 푸젠성 방언 te에서 영어로 유입되었다. 관화 cha를 받아들인 지역과 어원 경로가 다르다.", "kind": "차용", "note": "의미 변화보다 무역과 방언 차이에 따른 외래어 유입"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "disinterested", "meaning": "사심 없는, 공정한; 관심 없는(혼동된 용법)", "history": "원래 공정하고 사심이 없다는 뜻이었으나 uninterested와 혼동되며 '관심이 없는' 뜻으로도 쓰여 논쟁이 생겼다.", "kind": "의미 이동·혼동에 따른 확장", "note": "공정하게 거리를 둔다는 뜻에서 관심 자체가 없다는 뜻으로 사용이 확장·혼동"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "polite", "meaning": "예의 바른", "history": "18세기 계몽주의 시대에 교양 있고 세련된 사회를 중시하면서 중요한 가치어로 부상했다.", "kind": "의미 개선·사회적 가치 변화", "note": "세련됨·교양의 의미가 예의 바르고 공손한 태도를 평가하는 말로 굳어짐"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "dilly-dally", "meaning": "우물쭈물하다", "history": "dally의 모음을 바꾸어 반복하는 첩어로, 영어의 리듬감과 말놀이를 보여준다.", "kind": "형태적 조어", "note": "의미 변화보다 반복·음운 변형을 활용한 표현 형성"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "rep", "meaning": "평판, 대표자", "history": "reputation을 줄인 말로, 초기 줄임말 사용을 둘러싼 언어 규범 논쟁의 사례다.", "kind": "축약·의미 분화", "note": "reputation의 축약형에서 평판뿐 아니라 대표자 등 여러 의미로 쓰임이 분화"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "americanism", "meaning": "미국식 영어 표현", "history": "미국 독립 직후 만들어져 영국 영어와 구별되는 미국 영어의 표현과 특징을 가리키게 되었다.", "kind": "의미 전문화", "note": "미국적인 특성을 뜻하는 말에서 미국 영어의 어휘·표현을 가리키는 용어로 전문화"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "edit", "meaning": "편집하다", "history": "editor에서 -or를 떼어 동사 edit를 만든 역성어(back-formation)다.", "kind": "역성어·조어", "note": "의미 변화보다 기존 명사에서 새로운 동사를 역으로 만들어낸 사례"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "species", "meaning": "종", "history": "라틴어에서 온 과학 용어로, 다윈의 《종의 기원》 이후 생물 분류와 진화 논의 속에서 널리 알려졌다.", "kind": "전문어의 일반화", "note": "전문적인 분류 용어가 대중 담론과 일상 언어에서도 널리 쓰이게 됨"}, {"period": "근대 영어, 르네상스, 표준화의 시대", "word": "ain't", "meaning": "be/have 동사 부정 축약형", "history": "과거에는 널리 쓰였지만 19세기 문법가들이 비표준어로 낙인찍으며 계급·교육 수준을 판단하는 표현처럼 취급되었다.", "kind": "사회적 가치 악화·규범화", "note": "일상적 축약형이 규범 문법의 영향으로 비표준·낮은 지위의 표현이라는 평가를 받게 됨"}, {"period": "글로벌 영어와 19~20세기", "word": "trek", "meaning": "고된 여정, 여행", "history": "남아프리카의 아프리칸스어 trekken에서 유래해 영어로 퍼졌다. Star Trek을 통해 우주 탐험의 이미지와도 연결되었다.", "kind": "의미 확장", "note": "소가 수레를 끄는 이동에서 힘든 여정 전반, 나아가 우주 탐험의 이미지로 넓어짐"}, {"period": "글로벌 영어와 19~20세기", "word": "hello", "meaning": "여보세요, 안녕", "history": "전화가 보급되던 시기에 전화 인사말로 널리 채택되며 세계적인 인사말이 되었다.", "kind": "의미 확장·화용 기능 변화", "note": "주의를 끄는 감탄 표현에서 전화 응대와 일상 인사 기능으로 확장"}, {"period": "글로벌 영어와 19~20세기", "word": "dragsman", "meaning": "마부, 소매치기", "history": "19세기 런던의 은어에서 유래한 것으로 소개되며, 오늘날에는 거의 쓰이지 않는다.", "kind": "어휘 소멸·속어", "note": "은어로 쓰이다가 사용 영역과 빈도가 크게 줄어든 사례"}, {"period": "글로벌 영어와 19~20세기", "word": "lunch", "meaning": "점심", "history": "원래 음식 덩어리나 luncheon을 가리키던 말에서 줄어들어 식사 시간·식사 자체를 가리키게 되었다.", "kind": "의미 이동·축약", "note": "음식의 양·덩어리와 관련된 표현에서 한 끼 식사의 명칭으로 이동"}, {"period": "글로벌 영어와 19~20세기", "word": "dude", "meaning": "녀석, 멋쟁이", "history": "19세기 말 멋을 부리는 도시 남자를 놀리던 말에서 시작해 서부 개척 시대를 거쳐 친근한 호칭으로 쓰이게 되었다.", "kind": "의미 개선·이동", "note": "조롱의 대상이던 멋쟁이에서 친근하게 상대를 부르는 호칭으로 변화"}, {"period": "글로벌 영어와 19~20세기", "word": "brunch", "meaning": "브런치", "history": "breakfast와 lunch를 합친 혼성어로, 1895년 영국 잡지에서 늦은 아침 식사를 가리키는 말로 제안되었다.", "kind": "혼성어·조어", "note": "두 식사 명칭을 결합해 새로운 식사 유형을 가리키는 단어 형성"}, {"period": "글로벌 영어와 19~20세기", "word": "dinkum", "meaning": "진짜의, 정직한(호주)", "history": "19세기 호주 금광 노동자들 사이에서 쓰이던 말로, 호주 영어의 독자성을 보여준다.", "kind": "지역어의 확산", "note": "지역 노동자 은어에서 호주 영어를 대표하는 표현으로 널리 알려짐"}, {"period": "글로벌 영어와 19~20세기", "word": "mipela", "meaning": "우리(듣는 사람 제외)", "history": "파푸아뉴기니 톡 피신에서 영어 me fellow와 현지 언어가 결합해 발전한 표현으로, 배제적 1인칭 복수 개념을 나타낸다.", "kind": "언어 접촉·문법화", "note": "영어 요소가 피진·크레올 언어 안에서 새로운 대명사 형태와 문법 기능을 갖게 됨"}, {"period": "글로벌 영어와 19~20세기", "word": "schmooze", "meaning": "수다 떨다, 친분을 쌓다", "history": "이디시어에서 미국 영어로 들어와 사교·비즈니스 상황에서 널리 쓰이게 되었다.", "kind": "차용·의미 확장", "note": "수다를 나누는 행위에서 관계 형성·인맥 쌓기까지 의미가 넓어짐"}, {"period": "글로벌 영어와 19~20세기", "word": "OK", "meaning": "오케이", "history": "1839년 보스턴 신문의 all correct를 일부러 틀리게 쓴 농담식 축약 oll korrect에서 유래한 것으로 알려져 있다.", "kind": "축약·의미 확장", "note": "농담식 약어에서 동의·승인·상태 확인 등 다양한 상황에 쓰이는 표현으로 확장"}, {"period": "글로벌 영어와 19~20세기", "word": "ology", "meaning": "~학, 학문", "history": "biology, psychology 등의 뒷부분이 독립적으로 쓰이기 시작해 학문 분야를 가리키는 요소가 되었다.", "kind": "형태소의 독립·의미 확장", "note": "단어의 일부였던 접미 요소가 독립적인 명사처럼 쓰이게 됨"}, {"period": "글로벌 영어와 19~20세기", "word": "y'all", "meaning": "너희들", "history": "미국 남부 영어에서 2인칭 복수 대명사의 빈자리를 채우기 위해 만들어져 실용적으로 쓰인다.", "kind": "문법적 기능 확장", "note": "you의 복수 대상을 명확히 표시하는 지역 대명사로 기능"}, {"period": "글로벌 영어와 19~20세기", "word": "speech-craft", "meaning": "언어학, 문법", "history": "윌리엄 반스 등이 외래어를 순수 게르만어계 요소로 바꾸려는 움직임 속에서 제안한 표현이다.", "kind": "조어·언어 순화", "note": "의미 변화보다 외래어를 대체하려는 의식적 조어 사례"}, {"period": "글로벌 영어와 19~20세기", "word": "DNA", "meaning": "디옥시리보핵산", "history": "과학 발전과 함께 만들어진 이니셜리즘으로, 전문 분야의 약어가 대중적으로 알려졌다.", "kind": "약어의 일반화", "note": "전문 과학 약어가 일상에서도 널리 이해·사용되는 표현으로 확산"}, {"period": "글로벌 영어와 19~20세기", "word": "garage", "meaning": "차고", "history": "자동차 보급과 함께 프랑스어에서 들어왔다. 영국과 미국에서 발음과 강세가 다르게 나타난다.", "kind": "차용·발음 변이", "note": "의미 변화보다 외래어의 지역별 발음 차이를 보여줌"}, {"period": "글로벌 영어와 19~20세기", "word": "escalator", "meaning": "에스컬레이터", "history": "원래 상표명이었으나 널리 사용되면서 특정 회사의 상품명이 일반적인 장치 이름으로 굳어졌다.", "kind": "상표의 일반화", "note": "고유 상표가 제품 종류 전체를 가리키는 보통명사로 바뀜"}, {"period": "글로벌 영어와 19~20세기", "word": "robot", "meaning": "로봇", "history": "체코 작가 카렐 차페크의 희곡 R.U.R.에서 체코어 robota(강제 노동)를 바탕으로 만들어져 세계로 퍼졌다.", "kind": "차용·신조어", "note": "특정 작품에서 만들어진 단어가 기술·문화 전반의 일반 명칭으로 정착"}, {"period": "글로벌 영어와 19~20세기", "word": "UFO", "meaning": "미확인 비행물체", "history": "냉전과 우주 개발 시기에 미 공군에서 사용한 Unidentified Flying Object의 약어가 대중문화로 확산되었다.", "kind": "약어의 일반화", "note": "군사·전문 약어가 대중문화와 일상 언어의 명사로 자리 잡음"}, {"period": "글로벌 영어와 19~20세기", "word": "watergate", "meaning": "워터게이트; 스캔들 접미 요소 -gate", "history": "미국 정치 스캔들 이후 -gate가 분리되어 각종 추문·스캔들을 만드는 조어 요소로 쓰이게 되었다.", "kind": "의미 확장·형태소화", "note": "고유 사건명에서 스캔들을 뜻하는 생산적인 접미 요소로 확장"}, {"period": "글로벌 영어와 19~20세기", "word": "doublespeak", "meaning": "모호하고 기만적인 말", "history": "조지 오웰의 《1984》와 관련된 언어 비판 맥락에서, 불리한 현실을 좋게 포장하는 표현을 가리킨다.", "kind": "의미 전문화", "note": "이중적 말하기라는 구성에서 현실을 왜곡·은폐하는 언어 전략을 가리키는 비판적 용어로 정착"}, {"period": "글로벌 영어와 19~20세기", "word": "doobry", "meaning": "거시기, 그거", "history": "이름이 생각나지 않을 때 대신 사용하는 영국식 자리표시자 표현이다.", "kind": "기능 확장", "note": "특정 사물의 이름 대신 여러 대상을 임시로 지칭하는 담화 기능을 가짐"}, {"period": "글로벌 영어와 19~20세기", "word": "blurb", "meaning": "책 표지의 홍보 문구", "history": "1907년 유머 작가 젤렛 버지스가 가상의 인물 Belinda Blurb를 만들어낸 데서 출발해 출판 용어가 되었다.", "kind": "의미 이동", "note": "장난스러운 인물·표현에서 책을 홍보하는 짧은 소개 문구를 뜻하는 전문어로 이동"}, {"period": "글로벌 영어와 19~20세기", "word": "strine", "meaning": "호주 영어 발음·방언", "history": "Australian을 빠르게 발음한 소리에서 유래해 호주 특유의 영어 발음과 언어 문화를 가리킨다.", "kind": "의미 전문화", "note": "발음의 인상에서 호주 영어 전반의 특징을 지칭하는 말로 사용 범위가 넓어짐"}, {"period": "글로벌 영어와 19~20세기", "word": "Alzheimer's", "meaning": "알츠하이머병", "history": "발견자인 독일 의사의 이름에서 만들어진 질병 명칭으로, 사람 이름을 따서 명명하는 의학 용어의 사례다.", "kind": "고유명사의 일반화", "note": "인명에서 특정 질병을 가리키는 의학 명칭으로 전환"}, {"period": "글로벌 영어와 19~20세기", "word": "grand", "meaning": "1,000달러/파운드; 웅장한", "history": "기존의 '웅장한'이라는 뜻 외에 20세기 초 미국 은어에서 1,000달러를 가리키는 뜻으로 쓰이게 되었다.", "kind": "의미 확장", "note": "형용사 의미와 별도로 화폐 단위의 은어라는 새로운 의미가 추가"}, {"period": "글로벌 영어와 19~20세기", "word": "mega", "meaning": "엄청난, 거대한", "history": "원래 과학 단위에서 100만을 뜻하는 접두사였으나, 1980년대 이후 독립적인 형용사로도 쓰이게 되었다.", "kind": "의미 확대·품사 전환", "note": "수량 접두사에서 '매우 큰·대단한'이라는 독립 형용사로 사용 범위와 품사가 확대"}, {"period": "글로벌 영어와 19~20세기", "word": "gotcha", "meaning": "잡았다!, 알았다!", "history": "got you가 빠르게 발음된 형태를 그대로 적은 구어체 표현이다.", "kind": "발음 철자화·축약", "note": "의미 변화보다 발음에 가까운 철자로 굳어진 구어 표현"}, {"period": "글로벌 영어와 19~20세기", "word": "PC", "meaning": "정치적 올바름", "history": "Political Correctness의 약어로, 차별적 표현을 피하려는 사회적 논의와 함께 널리 쓰이게 되었다.", "kind": "약어의 일반화", "note": "긴 사회·정치 용어가 약어 PC로 널리 통용"}, {"period": "디지털 혁명과 현대 영어", "word": "bagonise", "meaning": "수하물 찾는 곳에서 기다리며 애태우다", "history": "baggage와 agonise를 결합해 항공 여행 경험을 재치 있게 표현한 혼성 신조어다.", "kind": "혼성어·신조어", "note": "두 단어를 결합해 새로운 상황과 감정을 표현"}, {"period": "디지털 혁명과 현대 영어", "word": "webzine", "meaning": "웹진", "history": "web과 magazine을 결합해 인터넷 기반 잡지를 가리키는 말이다.", "kind": "혼성어·조어", "note": "디지털 매체의 등장에 따라 새로운 매체 유형을 이름 붙임"}, {"period": "디지털 혁명과 현대 영어", "word": "app", "meaning": "앱", "history": "application을 줄인 말로, 스마트폰 보급과 함께 일상에서 널리 쓰이게 되었다.", "kind": "축약·의미 전문화", "note": "응용 프로그램 전반을 뜻하던 application이 모바일·컴퓨터 프로그램을 가리키는 짧은 일상어 app으로 정착"}, {"period": "디지털 혁명과 현대 영어", "word": "cherry-picking", "meaning": "취사선택, 좋은 것만 골라내기", "history": "과일을 따는 행위에서 출발해 자료나 논리에서 자신에게 유리한 사례만 선택하는 비유적 표현으로 쓰인다.", "kind": "은유·의미 확장", "note": "물리적으로 좋은 열매를 고르는 행위에서 정보·근거를 편향되게 선택하는 행위로 확장"}, {"period": "디지털 혁명과 현대 영어", "word": "LOL", "meaning": "크게 웃음, 웃김", "history": "laughing out loud의 두문자어로 인터넷 채팅과 문자 메시지에서 감정을 빠르게 전달하는 표현이 되었다.", "kind": "약어의 담화 표지화", "note": "웃음을 나타내는 약어에서 대화의 분위기·반응을 표시하는 담화 표현으로 사용 범위가 넓어짐"}, {"period": "디지털 혁명과 현대 영어", "word": "jazz", "meaning": "재즈", "history": "20세기 초 미국 흑인 음악과 함께 세계로 퍼진 단어로, 영어의 창조성과 문화 확산을 보여준다.", "kind": "문화어의 세계화", "note": "음악 장르 이름이 국제적인 문화어로 확산"}, {"period": "디지털 혁명과 현대 영어", "word": "sudoku", "meaning": "스도쿠", "history": "일본어에서 유래한 퍼즐 이름으로, 2000년대 중반 세계적 퍼즐 열풍과 함께 영어에 정착했다.", "kind": "차용", "note": "의미 변화보다 일본어에서 영어로 들어온 문화·놀이 관련 외래어"}, {"period": "디지털 혁명과 현대 영어", "word": "muggle", "meaning": "머글; 비전문가", "history": "J. K. 롤링의 《해리 포터》에서 마법을 쓰지 못하는 사람을 가리키는 말로 만들어졌고, 이후 특정 분야의 초보자·비전문가라는 일반적 비유로도 쓰인다.", "kind": "의미 확대", "note": "작품 속 마법 세계의 비마법사에서 현실의 특정 분야 비전문가로 의미가 넓어짐"}, {"period": "디지털 혁명과 현대 영어", "word": "chillax", "meaning": "진정하고 쉬다", "history": "chill과 relax를 결합해 만든 혼성어로, 젊은 층의 구어에서 쓰인다.", "kind": "혼성어·조어", "note": "두 단어의 형태와 의미를 결합해 새로운 표현을 형성"}, {"period": "디지털 혁명과 현대 영어", "word": "unfriend", "meaning": "친구 관계를 끊다", "history": "소셜 미디어에서 온라인 친구 관계를 해제하는 행동을 가리키며, 2009년 옥스퍼드 사전 올해의 단어로 선정되었다.", "kind": "의미 전문화·디지털 의미", "note": "일반적인 친구 관계에서 온라인 플랫폼의 연결을 해제하는 구체적 행동으로 전문화"}, {"period": "디지털 혁명과 현대 영어", "word": "twittersphere", "meaning": "트위터 생태계·공간", "history": "Twitter와 sphere를 결합해 트위터 안의 이용자·대화·문화가 이루는 공간을 가리킨다.", "kind": "혼성적 합성·의미 확장", "note": "온라인 플랫폼 이름에 sphere를 결합해 디지털 공동체·담론 공간을 지칭"}];
+const periods = [...new Set(words.map(w=>w.period))];
+let selected = "전체";
+const filters = document.getElementById("filters");
+const content = document.getElementById("content");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+function makeFilters(){
+  ["전체",...periods].forEach(p=>{
+    const b=document.createElement("button");
+    b.textContent=p==="전체"?"전체 보기":p;
+    b.className=p===selected?"active":"";
+    b.onclick=()=>{selected=p;makeFilters();render()};
+    filters.appendChild(b);
+  });
+}
+function render(){
+  const q=search.value.trim().toLowerCase();
+  content.innerHTML="";
+  let visible=0;
+  periods.forEach(period=>{
+    if(selected!=="전체"&&selected!==period)return;
+    const group=words.filter(w=>w.period===period&&[w.word,w.meaning,w.history,w.kind,w.note].join(" ").toLowerCase().includes(q));
+    if(!group.length)return;
+    visible+=group.length;
+    const section=document.createElement("section");
+    const heading=document.createElement("h2");
+    heading.className="period-title";
+    heading.innerHTML=`${period} <span class="count">${group.length}개</span>`;
+    section.appendChild(heading);
+    const grid=document.createElement("div");grid.className="grid";
+    group.forEach(w=>{
+      const index=words.indexOf(w)+1;
+      const card=document.createElement("details");card.className="word-card";
+      const summary=document.createElement("summary");
+      summary.innerHTML=`<span class="num">${String(index).padStart(2,"0")}</span><span class="word-head"><span class="word">${escapeHTML(w.word)}</span><br><span class="meaning">${escapeHTML(w.meaning)}</span></span><span class="chev">⌄</span>`;
+      const body=document.createElement("div");body.className="details";
+      body.innerHTML=`<span class="tag">${escapeHTML(w.kind)}</span><p><strong>단어의 역사</strong><br>${escapeHTML(w.history)}</p><p class="note"><strong>언어 변화의 관점</strong><br>${escapeHTML(w.note)}</p>`;
+      card.append(summary,body);grid.appendChild(card);
+    });
+    section.appendChild(grid);content.appendChild(section);
+  });
+  empty.style.display=visible?"none":"block";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+makeFilters();render();search.addEventListener("input",render);
+</script>
 </body>
 </html>
